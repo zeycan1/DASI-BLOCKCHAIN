@@ -1,10 +1,15 @@
-# DASI Validator Kurulum Rehberi (Contabo VPS)
+
+<img width="400" height="400" alt="image" src="https://github.com/user-attachments/assets/1d153bc7-b0a7-4324-b26a-d7d75f74ea84" />
+
+
+
+# DASI Validator Kurulum Rehberi
 
 Yeni, temiz sunucuya SSH ile bağlandıktan sonra aşağıdaki blokları sırayla çalıştırın.
 
 ---
 
-## 1. Sunucu Sertleştirme (ilk giriş, bir kere)
+## 1. Sunucunun güvenliğini artırma (ilk giriş, bir kere)
 
 ```bash
 apt update && apt upgrade -y
@@ -15,7 +20,6 @@ systemctl status fail2ban --no-pager
 
 Son satır `active (running)` göstermeli.
 
-**Parola:** Contabo panelinden ya da `passwd` ile, başka hiçbir yerde kullanmadığınız uzun bir parola belirleyin.
 
 **Güvenlik duvarı:**
 
@@ -95,10 +99,10 @@ sudo chmod 600 /etc/dasi/keys/validator_key.bin
 
 ### 🔴 YEDEKLEME — bu adımı atlamayın
 
-Anahtar üretilir üretilmez, düğümü çalıştırmadan önce, **kendi bilgisayarınızın** terminalinden:
+Keyinizi mutlaka yedek olarak alın. Aşağıdaki dosya yolunda bulabilirsiniz.
 
 ```bash
-scp root@SUNUCU_IP:/etc/dasi/keys/validator_key.bin ~/dasi-validator-key-backup.bin
+/etc/dasi/keys/validator_key.bin 
 ```
 
 İndirdiğiniz dosyayı şifreli bir yerde saklayın (parola yöneticisi, şifreli USB). Dokümantasyon açık: *"Bu anahtarı kaybetmeyin. Ağa karşı doğrulayıcınızın kimliğinin tek kanıtıdır. Şu anda bir anahtar kurtarma mekanizması yoktur."*
@@ -315,28 +319,34 @@ journalctl -u dasi-node -f
 
 ## Hızlı Komut Referansı
 
-```bash
 # Status kontrol
+```
 sudo systemctl status dasi-node
-
+```
 # Logları izle (son 100 satır)
+```
 journalctl -u dasi-node -n 100 --no-pager
-
+```
 # Canlı log izle
+```
 journalctl -u dasi-node -f
-
+```
 # Node'u yeniden başlat
+```
 sudo systemctl restart dasi-node
-
+```
 # Config dosyasını düzenle
+```
 sudo nano /opt/dasi/data/config.toml
-
+```
 # RPC sağlık kontrolü
+```
 curl -s -X POST http://localhost:9933/rpc \
   -H "Content-Type: application/json" \
   -d '{"jsonrpc":"2.0","method":"dasi_getNodeStatus","params":{},"id":1}'
-
+```
 # Genel IP kontrol
+```
 curl -4 ifconfig.me
 ```
 
@@ -352,8 +362,4 @@ curl -4 ifconfig.me
 
 ---
 
-## Resmi Kaynaklar
 
-- **Validator Dokümantasyonu:** Onboarding emailinizde belirtilmiştir
-- **DASI Network:** Onboarding emailinizde belirtilmiştir
-- **İletişim:** dev@dasi.network
