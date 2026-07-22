@@ -1,4 +1,7 @@
-# DASI Validator Setup Guide (Contabo VPS)
+<img width="400" height="400" alt="image" src="https://github.com/user-attachments/assets/a3c1dd6a-fbb1-45ec-9c29-24dcca115b9a" />
+
+
+# DASI Validator Setup Guide 
 
 After connecting to a fresh server via SSH, run the blocks below in sequence.
 
@@ -15,7 +18,6 @@ systemctl status fail2ban --no-pager
 
 The last line should show `active (running)`.
 
-**Password:** Set a strong password via Contabo panel or `passwd` that you don't use elsewhere.
 
 **Firewall:**
 
@@ -95,13 +97,13 @@ sudo chmod 600 /etc/dasi/keys/validator_key.bin
 
 ### 🔴 BACKUP — Don't skip this step
 
-Immediately after key generation, before running the node, from **your own computer's terminal**:
+Make sure you have a backup of your key. You can find it in the following file path:
 
-```bash
-scp root@SERVER_IP:/etc/dasi/keys/validator_key.bin ~/dasi-validator-key-backup.bin
+```
+bash/etc/dasi/keys/validator_key.bin 
 ```
 
-Store the downloaded file securely (password manager, encrypted USB). The documentation is clear: *"Do not lose this key. It is the only proof of your validator's identity to the network. There is currently no key recovery mechanism."*
+Store the downloaded file in an encrypted location (password manager, encrypted USB). The documentation states: "Do not lose this key. It is the only proof of your network validator's identity. There is currently no key recovery mechanism."
 
 ---
 
@@ -315,28 +317,34 @@ journalctl -u dasi-node -f
 
 ## Quick Command Reference
 
-```bash
 # Check status
+```
 sudo systemctl status dasi-node
-
+```
 # View logs (last 100 lines)
+```
 journalctl -u dasi-node -n 100 --no-pager
-
+```
 # Watch live logs
+```
 journalctl -u dasi-node -f
-
+```
 # Restart node
+```
 sudo systemctl restart dasi-node
-
+```
 # Edit config
+```
 sudo nano /opt/dasi/data/config.toml
-
+```
 # RPC health check
+```
 curl -s -X POST http://localhost:9933/rpc \
   -H "Content-Type: application/json" \
   -d '{"jsonrpc":"2.0","method":"dasi_getNodeStatus","params":{},"id":1}'
-
+```
 # Check public IP
+```
 curl -4 ifconfig.me
 ```
 
@@ -352,8 +360,6 @@ curl -4 ifconfig.me
 
 ---
 
-## Official Resources
 
-- **Validator Documentation:** Specified in your onboarding email
 - **DASI Network:** Specified in your onboarding email
 - **Contact:** dev@dasi.network
